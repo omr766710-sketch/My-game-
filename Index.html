@@ -521,5 +521,13 @@ function useHint(){
 }
 ui();
 </script>
+  <!-- Music Control Bar -->
+<div style="position: fixed; top: 10px; right: 10px; z-index: 9999; background: rgba(0,0,0,0.7); padding: 8px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; color: white; font-family: sans-serif;">
+    <button id="musicBtn" onclick="toggleMusic()" style="background: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+        🔇 म्यूजिक: बंद
+    </button>
+    <input type="range" min="0" max="1" step="0.05" value="0.25" oninput="changeVolume(this.value)" style="width: 80px;">
+</div>
+  
 </body>
 </html>
