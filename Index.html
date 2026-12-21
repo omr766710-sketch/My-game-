@@ -1,1 +1,525 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>जासूस IQ - 100 लेवल</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#050814;color:#fff;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:440px;height:100vh;max-height:840px;background:linear-gradient(180deg,#0f172a,#1e293b);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hdr{padding:10px 14px;background:rgba(15,23,42,.95);border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
+.h-left{display:flex;align-items:center;gap:8px;cursor:pointer}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:19px;border:2px solid #fff}
+.h-name{font-size:13px;font-weight:700}
+.h-sub{font-size:10px;color:#38bdf8}
+.h-right{display:flex;gap:6px;align-items:center}
+.pill{background:#1e293b;border:1px solid #334155;padding:4px 8px;border-radius:16px;font-size:11px;font-weight:700;white-space:nowrap}
+.ico-btn{background:#1e293b;border:1px solid #334155;color:#fff;width:32px;height:32px;border-radius:10px;font-size:15px;cursor:pointer}
+.main{flex:1;overflow-y:auto;padding:14px}
+.scr{display:none;flex-direction:column;gap:12px}
+.scr.on{display:flex}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#7c3aed);text-align:center;border:none}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;background:#22d3ee;color:#0f172a}
+.btn:active{transform:scale(.97)}
+.btn-s{background:#334155;color:#fff}
+.btn-y{background:#f59e0b;color:#0f172a}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lvl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lbox{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;color:#fff}
+.lbox.cur{border-color:#22d3ee;background:#083344}
+.lbox.done{border-color:#22c55e;background:#052e16}
+.lbox.lock{opacity:.5;cursor:pointer}
+.stat-big{font-size:28px;font-weight:800;color:#22d3ee}
+.bar{height:8px;background:#334155;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a855f7)}
+.inp{width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:14px;margin:8px 0}
+.q-box{font-size:15.5px;font-weight:700;line-height:1.5;text-align:center;padding:8px 4px}
+.opt{width:100%;padding:12px;margin:6px 0;background:#1e293b;border:1px solid #475569;color:#fff;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.opt.ok{background:#166534;border-color:#22c55e}
+.opt.no{background:#991b1b;border-color:#ef4444}
+.nav{display:flex;justify-content:space-around;background:rgba(15,23,42,.98);border-top:1px solid #334155;padding:6px 2px 8px}
+.ni{background:none;border:none;color:#94a3b8;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:10px;cursor:pointer}
+.ni span{font-size:18px}
+.ni.on{color:#22d3ee;background:rgba(34,211,238,.12)}
+.ov{position:absolute;inset:0;background:rgba(5,8,20,.88);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.ov.on{display:flex}
+.mod{background:#1e293b;border:2px solid #22d3ee;border-radius:18px;padding:20px;width:100%;max-width:320px;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #334155}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <div class="hdr">
+    <div class="h-left" onclick="go('prof')">
+      <div class="av" id="t-av">🕵️</div>
+      <div>
+        <div class="h-name" id="t-name">जासूस</div>
+        <div class="h-sub" id="t-rank">नौसिखिया एजेंट</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="pill">🪙 <span id="t-coin">100</span></div>
+      <div class="pill">🔥 <span id="t-str">0</span></div>
+      <button type="button" class="ico-btn" onclick="openSet()">⚙️</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <!-- 1. HOME -->
+    <div class="scr on" id="s-home">
+      <div class="card hero">
+        <div style="font-size:48px" id="h-av">🕵️</div>
+        <h2 style="margin:6px 0">जासूस IQ मिशन</h2>
+        <p style="font-size:12px;color:#e2e8f0;margin-bottom:12px">100 लेवल • 60 अवतार • डेली मिशन • लाइव IQ</p>
+        <button type="button" class="btn" onclick="playLvl(data.max)">▶ लेवल <span id="h-cur">1</span> खेलें</button>
+      </div>
+      <div class="g2">
+        <div class="card" style="text-align:center;cursor:pointer" onclick="go('iq')">
+          <div style="font-size:22px">🧠</div>
+          <div class="stat-big" id="h-iq">100</div>
+          <div style="font-size:11px;color:#94a3b8">आपका Brain IQ</div>
+        </div>
+        <div class="card" style="text-align:center;cursor:pointer" onclick="go('shop')">
+          <div style="font-size:22px">💡</div>
+          <div class="stat-big" id="h-hint">3</div>
+          <div style="font-size:11px;color:#94a3b8">उपलब्ध हिंट्स</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span>🎯 मिशन प्रोग्रेस (100 लेवल)</span><span id="h-prog">0/100</span>
+        </div>
+        <div class="bar"><i id="h-bar" style="width:0%"></i></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#fde047">⚡ क्विक एक्शन</div>
+        <div class="g2">
+          <button type="button" class="btn btn-y" style="font-size:12px;padding:10px" id="btn-daily" onclick="claimDaily()">🎁 डेली बोनस</button>
+          <button type="button" class="btn btn-s" style="font-size:12px;padding:10px" onclick="playRandom()">🎲 रैंडम केस</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. LEVELS -->
+    <div class="scr" id="s-lvl">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>🗺️ सभी 100 मिशन</h3>
+        <span style="font-size:12px;color:#38bdf8" id="l-info">खुले: 1/100</span>
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
+        <button type="button" class="pill" style="cursor:pointer;color:#fff" onclick="filterLvls('all')">सभी (100)</button>
+        <button type="button" class="pill" style="cursor:pointer;color:#86efac" onclick="filterLvls('done')">पूरे हुए</button>
+        <button type="button" class="pill" style="cursor:pointer;color:#38bdf8" onclick="filterLvls('open')">खुले हैं</button>
+        <button type="button" class="pill" style="cursor:pointer;color:#94a3b8" onclick="filterLvls('lock')">बंद हैं</button>
+      </div>
+      <div class="lvl-grid" id="lvl-list"></div>
+    </div>
+
+    <!-- 3. BRAIN IQ -->
+    <div class="scr" id="s-iq">
+      <div class="card" style="text-align:center;background:linear-gradient(135deg,#0f172a,#312e81);border:1px solid #6366f1">
+        <div style="font-size:40px">🧠</div>
+        <div class="stat-big" id="i-score">100</div>
+        <div style="font-size:14px;font-weight:700;color:#fbbf24" id="i-rank">नौसिखिया एजेंट</div>
+      </div>
+      <div class="card">
+        <div class="row"><span>कुल लेवल पूरे</span><b id="i-done">0 / 100</b></div>
+        <div class="row"><span>सटीकता (Accuracy)</span><b id="i-acc">100%</b></div>
+        <div class="row"><span>सही जवाब</span><b id="i-ok">0</b></div>
+        <div class="row"><span>गलत प्रयास</span><b id="i-no">0</b></div>
+        <div class="row" style="border:none"><span>लगातार जीत (Streak)</span><b id="i-str">0 🔥</b></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;color:#fde047">🏆 टॉप जासूस लीडरबोर्ड</div>
+        <div id="i-lb" style="font-size:12px;color:#e2e8f0"></div>
+      </div>
+    </div>
+
+    <!-- 4. SHOP (60 अवतार) -->
+    <div class="scr" id="s-shop">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>🛒 शॉप (60 कैरेक्टर)</h3>
+        <span class="pill" id="s-own-cnt">1/60</span>
+      </div>
+      <div class="card row">
+        <div><b>💡 1 हिंट (Hint)</b><div style="font-size:11px;color:#94a3b8">कठिन लेवल का जवाब देखें</div></div>
+        <button type="button" class="btn btn-y" style="width:auto;padding:8px 14px" onclick="buyHint()">40 🪙</button>
+      </div>
+      <div class="card row">
+        <div><b>🎁 5 हिंट कॉम्बो पैक</b><div style="font-size:11px;color:#86efac">बचत: 40 सिक्के!</div></div>
+        <button type="button" class="btn" style="width:auto;padding:8px 14px" onclick="buyHintPack()">160 🪙</button>
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
+        <button type="button" class="pill" style="cursor:pointer;color:#fff" onclick="shopCat('all')">सभी (60)</button>
+        <button type="button" class="pill" style="cursor:pointer;color:#fde047" onclick="shopCat('hero')">हीरो</button>
+        <button type="button" class="pill" style="cursor:pointer;color:#86efac" onclick="shopCat('animal')">जानवर</button>
+        <button type="button" class="pill" style="cursor:pointer;color:#38bdf8" onclick="shopCat('fun')">स्पेशल</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px" id="av-shop"></div>
+    </div>
+
+    <!-- 5. PROFILE -->
+    <div class="scr" id="s-prof">
+      <div class="card" style="text-align:center;background:linear-gradient(135deg,#1e3a8a,#4c1d95);border:none">
+        <div class="av" id="p-av" style="width:74px;height:74px;font-size:40px;margin:0 auto 8px;border:3px solid #fde047">🕵️</div>
+        <h2 id="p-name" style="margin-bottom:2px">जासूस</h2>
+        <div style="font-size:12px;color:#fde047;font-weight:700" id="p-rank">नौसिखिया एजेंट</div>
+        <div style="font-size:11px;color:#e2e8f0;margin-top:4px;font-style:italic" id="p-bio-show">"हर पहेली का एक हल होता है!"</div>
+        <div style="margin-top:10px;text-align:left">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-bottom:3px">
+            <span>अगले रैंक की प्रोग्रेस</span><span id="p-xp-txt">1/100</span>
+          </div>
+          <div class="bar"><i id="p-xp-bar" style="width:5%;background:linear-gradient(90deg,#fde047,#22d3ee)"></i></div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card" style="text-align:center;padding:10px"><div style="font-size:20px;font-weight:900;color:#22d3ee" id="p-done">0/100</div><div style="font-size:10px;color:#94a3b8">केस सुलझाए</div></div>
+        <div class="card" style="text-align:center;padding:10px"><div style="font-size:20px;font-weight:900;color:#a855f7" id="p-iq">100</div><div style="font-size:10px;color:#94a3b8">Brain IQ</div></div>
+        <div class="card" style="text-align:center;padding:10px"><div style="font-size:20px;font-weight:900;color:#22c55e" id="p-acc">100%</div><div style="font-size:10px;color:#94a3b8">सटीकता</div></div>
+        <div class="card" style="text-align:center;padding:10px"><div style="font-size:20px;font-weight:900;color:#f59e0b" id="p-owned">1/60</div><div style="font-size:10px;color:#94a3b8">अवतार अनलॉक</div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#fde047">🏆 मेरे बैज</div>
+        <div id="p-badges" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center"></div>
+      </div>
+      <div class="card">
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1">नाम और टैगलाइन बदलें:</label>
+        <input class="inp" id="name-inp" placeholder="यहाँ नाम लिखें..." maxlength="15">
+        <input class="inp" id="bio-inp" placeholder="अपनी जासूसी लाइन लिखें..." maxlength="40" style="margin-top:0">
+        <button type="button" class="btn" onclick="saveProfile()">✅ प्रोफ़ाइल सेव करें</button>
+        <button type="button" class="btn btn-s" style="margin-top:8px" onclick="shareProfile()">📤 अपना स्कोर शेयर करें</button>
+      </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div class="scr" id="s-game">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <button type="button" class="btn btn-s" style="width:auto;padding:6px 12px" onclick="go('home')">← होम</button>
+        <span class="pill" id="g-lbl">लेवल 1</span>
+        <button type="button" class="btn btn-y" style="width:auto;padding:6px 10px" onclick="useHint()">💡 <span id="g-hint">3</span></button>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;color:#38bdf8;font-weight:700;text-align:center" id="g-type">लॉजिक मिशन</div>
+        <div id="g-scene" style="margin:8px 0"></div>
+        <div class="q-box" id="g-q"></div>
+        <div id="g-body"></div>
+        <div id="g-hint-box" style="display:none;margin-top:8px;padding:8px;background:#083344;border-radius:10px;font-size:12px;color:#bae6fd"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="nav">
+    <button type="button" class="ni on" data-t="home" onclick="go('home')"><span>🏠</span>होम</button>
+    <button type="button" class="ni" data-t="lvl" onclick="go('lvl')"><span>🗺️</span>लेवल</button>
+    <button type="button" class="ni" data-t="iq" onclick="go('iq')"><span>🧠</span>IQ स्कोर</button>
+    <button type="button" class="ni" data-t="shop" onclick="go('shop')"><span>🛒</span>शॉप</button>
+    <button type="button" class="ni" data-t="prof" onclick="go('prof')"><span>👤</span>प्रोफ़ाइल</button>
+  </div>
+
+  <!-- MODAL -->
+  <div class="ov" id="ov"><div class="mod" id="mod-c"></div></div>
+</div>
+
+<script>
+const KEY='jasus_iq_v3';
+let saved=null;
+try{ saved=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+let data=saved||{name:'जासूस',bio:'',av:'🕵️',owned:['🕵️'],coins:100,hints:3,max:1,done:{},ok:0,no:0,str:0,sound:true,daily:''};
+function safeSave(){ try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){} }
+
+const avs=[
+  {e:'🕵️',p:0,c:'hero'},{e:'🕵️‍♀️',p:50,c:'hero'},{e:'🦸',p:80,c:'hero'},{e:'🦸‍♀️',p:80,c:'hero'},
+  {e:'🥷',p:100,c:'hero'},{e:'👮',p:60,c:'hero'},{e:'👮‍♀️',p:60,c:'hero'},{e:'🧙',p:120,c:'hero'},
+  {e:'🧙‍♀️',p:120,c:'hero'},{e:'🧑‍🚀',p:150,c:'hero'},{e:'🧑‍🔬',p:90,c:'hero'},{e:'🧑‍💻',p:90,c:'hero'},
+  {e:'🤴',p:180,c:'hero'},{e:'👸',p:180,c:'hero'},{e:'🦹',p:140,c:'hero'},{e:'🧛',p:140,c:'hero'},
+  {e:'🧑‍✈️',p:110,c:'hero'},{e:'🧑‍🚒',p:100,c:'hero'},{e:'🧑‍⚕️',p:90,c:'hero'},{e:'🧜',p:160,c:'hero'},
+  {e:'🦁',p:100,c:'animal'},{e:'🐯',p:100,c:'animal'},{e:'🐺',p:90,c:'animal'},{e:'🦊',p:80,c:'animal'},
+  {e:'🐻',p:70,c:'animal'},{e:'🐼',p:120,c:'animal'},{e:'🐨',p:80,c:'animal'},{e:'🦅',p:110,c:'animal'},
+  {e:'🦉',p:100,c:'animal'},{e:'🦈',p:130,c:'animal'},{e:'🐉',p:250,c:'animal'},{e:'🦖',p:200,c:'animal'},
+  {e:'🦄',p:220,c:'animal'},{e:'🦍',p:120,c:'animal'},{e:'🐘',p:110,c:'animal'},{e:'🐅',p:130,c:'animal'},
+  {e:'🐆',p:130,c:'animal'},{e:'🐬',p:100,c:'animal'},{e:'🐊',p:120,c:'animal'},{e:'🦚',p:150,c:'animal'},
+  {e:'🤖',p:150,c:'fun'},{e:'👽',p:160,c:'fun'},{e:'👻',p:110,c:'fun'},{e:'🎃',p:100,c:'fun'},
+  {e:'👑',p:300,c:'fun'},{e:'🧠',p:200,c:'fun'},{e:'🔥',p:180,c:'fun'},{e:'⚡',p:180,c:'fun'},
+  {e:'💎',p:260,c:'fun'},{e:'🚀',p:200,c:'fun'},{e:'🌟',p:170,c:'fun'},{e:'🎭',p:120,c:'fun'},
+  {e:'🕶️',p:90,c:'fun'},{e:'🧿',p:140,c:'fun'},{e:'🎯',p:100,c:'fun'},{e:'🏆',p:280,c:'fun'},
+  {e:'⚔️',p:160,c:'fun'},{e:'🛡️',p:150,c:'fun'},{e:'🔮',p:190,c:'fun'},{e:'🛸',p:220,c:'fun'}
+];
+
+let curShopCat='all', curLvlFilter='all', curL=1, curHint='', rvState={};
+
+function showToast(msg,color='#0ea5e9'){
+  let t=document.getElementById('app-toast');
+  if(!t){
+    t=document.createElement('div'); t.id='app-toast';
+    t.style.cssText='position:fixed;bottom:76px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;color:#fff;font-size:13px;font-weight:700;z-index:9999;max-width:88%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.45);transition:opacity 0.25s;pointer-events:none;';
+    document.body.appendChild(t);
+  }
+  t.style.background=color; t.textContent=msg; t.style.opacity='1';
+  clearTimeout(window._tt); window._tt=setTimeout(()=>{t.style.opacity='0';},2000);
+}
+function beep(f=520,d=0.07){
+  if(!data.sound)return;
+  try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
+  o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}
+}
+function rankOf(l){ return l<=10?'नौसिखिया एजेंट':l<=30?'जूनियर डिटेक्टिव':l<=60?'सीनियर जासूस':l<=90?'मास्टर माइंड':'ग्रैंड शर्लॉक 👑'; }
+function iqOf(){ return 100 + Object.keys(data.done).length*2 + Math.min(20,Math.floor(data.ok/2)); }
+
+function ui(){
+  const dCnt=Object.keys(data.done).length, rk=rankOf(data.max), tot=data.ok+data.no, acc=tot?Math.round(data.ok/tot*100):100;
+  ['t-av','p-av','h-av'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=data.av;});
+  ['t-name','p-name'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=data.name;});
+  ['t-rank','p-rank','i-rank'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=rk;});
+  document.getElementById('t-coin').textContent=data.coins;
+  document.getElementById('t-str').textContent=data.str;
+  document.getElementById('h-cur').textContent=Math.min(data.max,100);
+  document.getElementById('h-iq').textContent=iqOf();
+  document.getElementById('i-score').textContent=iqOf();
+  document.getElementById('h-hint').textContent=data.hints;
+  document.getElementById('g-hint').textContent=data.hints;
+  document.getElementById('h-prog').textContent=dCnt+'/100';
+  document.getElementById('h-bar').style.width=dCnt+'%';
+  document.getElementById('l-info').textContent='खुले: '+data.max+'/100';
+  document.getElementById('i-done').textContent=dCnt+' / 100';
+  document.getElementById('i-acc').textContent=acc+'%';
+  document.getElementById('i-ok').textContent=data.ok;
+  document.getElementById('i-no').textContent=data.no;
+  document.getElementById('i-str').textContent=data.str+' 🔥';
+  document.getElementById('p-done').textContent=dCnt+'/100';
+  document.getElementById('p-iq').textContent=iqOf();
+  document.getElementById('p-acc').textContent=acc+'%';
+  document.getElementById('p-owned').textContent=data.owned.length+'/'+avs.length;
+  document.getElementById('p-xp-txt').textContent=data.max+'/100';
+  document.getElementById('p-xp-bar').style.width=Math.min(100,data.max)+'%';
+  if(data.bio) document.getElementById('p-bio-show').textContent='"'+data.bio+'"';
+  const today=new Date().toDateString();
+  document.getElementById('btn-daily').textContent=data.daily===today?'✅ बोनस मिला':'🎁 डेली बोनस';
+  renderLevels(); renderShop(); renderLB(); renderBadges(dCnt);
+}
+
+function go(id){
+  beep(500);
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  document.querySelectorAll('.ni').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  ui();
+}
+function shopCat(c){ curShopCat=c; renderShop(); }
+function filterLvls(f){ curLvlFilter=f; renderLevels(); }
+function playRandom(){ playLvl(Math.floor(Math.random()*data.max)+1); }
+
+function renderLevels(){
+  const el=document.getElementById('lvl-list'); el.innerHTML='';
+  for(let i=1;i<=100;i++){
+    const lock=i>data.max, done=!!data.done[i], cur=i===data.max;
+    if(curLvlFilter==='done'&&!done)continue;
+    if(curLvlFilter==='open'&&lock)continue;
+        if(curLvlFilter==='lock'&&!lock)continue;
+    const b=document.createElement('button'); b.type='button';
+    b.className='lbox '+(done?'done':cur?'cur':lock?'lock':'');
+    b.innerHTML=`<div style="font-size:15px;font-weight:900">${done?'✅':lock?'🔒':'🎯'} ${i}</div><div style="font-size:9px;font-weight:700">${done?'पूरा ⭐':cur?'खेलें':lock?'बंद':'खुला'}</div>`;
+    b.onclick=()=>{ if(lock){showToast('लेवल '+i+' बंद है! पहले लेवल '+data.max+' पूरा करें।','#e11d48');}else{playLvl(i);} };
+    el.appendChild(b);
+  }
+}
+
+function renderShop(){
+  const el=document.getElementById('av-shop'); el.innerHTML='';
+  document.getElementById('s-own-cnt').textContent=data.owned.length+'/'+avs.length;
+  avs.filter(a=>curShopCat==='all'||a.c===curShopCat).forEach(a=>{
+    const own=data.owned.includes(a.e), eq=data.av===a.e;
+    const d=document.createElement('div'); d.className='card'; d.style.cssText='text-align:center;padding:8px 4px';
+    d.innerHTML=`<div style="font-size:28px">${a.e}</div><button type="button" class="btn ${eq?'btn-s':own?'':'btn-y'}" style="margin-top:4px;padding:4px;font-size:10px">${eq?'लगा है ✓':own?'चुनें':a.p+' 🪙'}</button>`;
+    d.querySelector('button').onclick=()=>{
+      if(own){ data.av=a.e; beep(620); showToast('अवतार लग गया: '+a.e,'#16a34a'); }
+      else if(data.coins>=a.p){ data.coins-=a.p; data.owned.push(a.e); data.av=a.e; beep(780); showToast('खरीद लिया: '+a.e,'#16a34a'); }
+      else{ showToast('सिक्के कम हैं!','#e11d48'); return; }
+      safeSave(); ui();
+    };
+    el.appendChild(d);
+  });
+}
+
+function renderLB(){
+  const rows=[{n:'शर्लॉक बॉट',iq:145},{n:'मास्टर आर्यन',iq:132},{n:data.name+' (आप)',iq:iqOf(),me:true},{n:'जासूस कबीर',iq:112}].sort((a,b)=>b.iq-a.iq);
+  document.getElementById('i-lb').innerHTML=rows.map((r,i)=>`<div class="row" style="color:${r.me?'#fde047':'#e2e8f0'}"><span>${i+1}. ${r.n}</span><b>IQ ${r.iq}</b></div>`).join('');
+}
+
+function renderBadges(dCnt){
+  const bs=[{i:'🎯',n:'पहली जीत',ok:dCnt>=1},{i:'🔥',n:'5 केस',ok:dCnt>=5},{i:'🪙',n:'अमीर',ok:data.coins>=200},{i:'👑',n:'IQ 110+',ok:iqOf()>=110}];
+  document.getElementById('p-badges').innerHTML=bs.map(b=>`<div style="padding:8px 2px;border-radius:10px;background:${b.ok?'rgba(34,197,94,0.2)':'rgba(255,255,255,0.04)'};border:1px solid ${b.ok?'#22c55e':'#334155'};opacity:${b.ok?'1':'0.4'}"><div style="font-size:20px">${b.i}</div><div style="font-size:9px;font-weight:700">${b.n}</div></div>`).join('');
+}
+
+function saveProfile(){
+  const n=(document.getElementById('name-inp').value||'').trim();
+  const b=(document.getElementById('bio-inp').value||'').trim();
+  if(n) data.name=n; if(b) data.bio=b;
+  safeSave(); ui(); beep(700); showToast('प्रोफ़ाइल सेव हो गई!','#16a34a');
+}
+function shareProfile(){
+  const txt=`🕵️ ${data.name} | रैंक: ${rankOf(data.max)} | 🧠 IQ: ${iqOf()} | लेवल: ${Object.keys(data.done).length}/100`;
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>showToast('रिकॉर्ड कॉपी हो गया!','#0ea5e9'));
+  else showToast(txt,'#0ea5e9');
+}
+function claimDaily(){
+  const t=new Date().toDateString();
+  if(data.daily===t){ showToast('आज का बोनस मिल चुका है!','#f59e0b'); return; }
+  data.daily=t; data.coins+=50; safeSave(); ui(); beep(800); showToast('🎁 +50 सिक्के मिल गए!','#16a34a');
+}
+function buyHint(){
+  if(data.coins<40){ showToast('40 सिक्के चाहिए!','#e11d48'); return; }
+  data.coins-=40; data.hints++; safeSave(); ui(); beep(750); showToast('💡 1 हिंट खरीदा गया!','#16a34a');
+}
+function buyHintPack(){
+  if(data.coins<160){ showToast('160 सिक्के चाहिए!','#e11d48'); return; }
+  data.coins-=160; data.hints+=5; safeSave(); ui(); beep(820); showToast('🎁 5 हिंट्स मिल गए!','#16a34a');
+}
+function openSet(){
+  document.getElementById('mod-c').innerHTML=`<h3>⚙️ सेटिंग्स</h3>
+  <div class="row"><span>🔊 साउंड</span><button type="button" class="btn" style="width:auto;padding:6px 14px" onclick="data.sound=!data.sound;safeSave();openSet()">${data.sound?'ON':'OFF'}</button></div>
+  <div class="row" style="border:none"><span>🗑️ डेटा रीसेट</span><button type="button" class="btn btn-s" style="width:auto;padding:6px 12px" onclick="confirmReset()">रीसेट</button></div>
+  <button type="button" class="btn" style="margin-top:10px" onclick="closeM()">बंद करें</button>`;
+  document.getElementById('ov').classList.add('on');
+}
+function confirmReset(){
+  document.getElementById('mod-c').innerHTML=`<h3>⚠️ पक्का रीसेट करें?</h3><p style="font-size:13px;color:#cbd5e1;margin:10px 0">सभी लेवल व सिक्के शुरुआत से हो जाएँगे।</p>
+  <button type="button" class="btn" style="background:#e11d48;color:#fff" onclick="doResetAll()">हाँ, रीसेट करें</button>
+  <button type="button" class="btn btn-s" style="margin-top:8px" onclick="openSet()">वापस</button>`;
+}
+function doResetAll(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  data={name:'जासूस',bio:'',av:'🕵️',owned:['🕵️'],coins:100,hints:3,max:1,done:{},ok:0,no:0,str:0,sound:true,daily:''};
+  closeM(); ui(); showToast('डेटा रीसेट हो गया!','#0ea5e9');
+}
+function closeM(){ document.getElementById('ov').classList.remove('on'); }
+
+function makeSceneHtml(icon,c1,c2,badge){
+  return `<div style="width:100%;min-height:124px;border-radius:16px;padding:10px;background:linear-gradient(135deg,${c1},${c2});border:3px solid rgba(255,255,255,0.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,0.35)">
+    <div style="background:rgba(0,0,0,0.45);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:800;color:#fef08a">${badge}</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px">
+      <div style="width:62px;height:62px;border-radius:50%;background:rgba(15,23,42,0.85);border:3px solid #fde047;display:flex;align-items:center;justify-content:center;font-size:34px">${data.av}</div>
+      <div style="font-size:26px;font-weight:900">➔</div>
+      <div style="width:66px;height:66px;border-radius:16px;background:rgba(255,255,255,0.22);border:3px solid rgba(255,255,255,0.65);display:flex;align-items:center;justify-content:center;font-size:40px">${icon}</div>
+    </div>
+  </div>`;
+}
+
+const classicPuzzles=[
+  {q:"एक दौड़ में आपने दूसरे स्थान वाले को पीछे छोड़ा। अब आप किस स्थान पर हैं?",o:["पहला","दूसरा","तीसरा","आख़िरी"],a:1,h:"दूसरे वाले की जगह आपने ली है।",ico:"🏃",c1:"#1e3a8a",c2:"#0284c7",bd:"रेस ट्रैक केस"},
+  {q:"एक अंधेरे कमरे में मोमबत्ती, दीया और हीटर है। आपके पास 1 माचिस है। पहले क्या जलाएँगे?",o:["मोमबत्ती","दीया","हीटर","माचिस"],a:3,h:"बाकी कुछ भी जलाने से पहले माचिस चाहिए।",ico:"🕯️",c1:"#451a03",c2:"#b45309",bd:"अंधेरा कमरा"},
+  {q:"किस महीने में 28 दिन होते हैं?",o:["फ़रवरी","जनवरी","हर महीने में","अप्रैल"],a:2,h:"हर महीने में 28 दिन होते हैं!",ico:"📅",c1:"#312e81",c2:"#7c3aed",bd:"समय पहेली"},
+  {q:"राम के पिता के 5 बेटे हैं: एक, दो, तीन, चार। पाँचवें का नाम?",o:["पाँच","श्याम","राम","मोहन"],a:2,h:"सवाल की पहली लाइन पढ़ें।",ico:"👨‍👦‍👦",c1:"#064e3b",c2:"#059669",bd:"पारिवारिक रहस्य"},
+  {q:"इलेक्ट्रिक ट्रेन उत्तर जा रही है, हवा पूरब है। धुआँ किधर जाएगा?",o:["पूरब","पश्चिम","दक्षिण","कहीं नहीं"],a:3,h:"इलेक्ट्रिक ट्रेन में धुआँ नहीं होता!",ico:"🚄",c1:"#0f172a",c2:"#334155",bd:"ट्रेन केस"},
+  {q:"क्या है जो जितना बढ़ता है, उतना कम दिखता है?",o:["धूप","अँधेरा","हवा","पानी"],a:1,h:"रात में क्या बढ़ता है?",ico:"🌑",c1:"#020617",c2:"#1e1b4b",bd:"रात का रहस्य"},
+  {q:"5 मशीनें 5 मिनट में 5 खिलौने बनाती हैं। 100 मशीनें 100 खिलौने कितने मिनट में बनाएँगी?",o:["100","20","5","1"],a:2,h:"हर मशीन को 1 खिलौने में 5 मिनट लगते हैं।",ico:"⚙️",c1:"#134e4a",c2:"#0d9488",bd:"फ़ैक्टरी लॉजिक"}
+];
+
+function makeUniqueOptions(ans,d1,d2,d3){
+  const s=new Set([ans]);
+  for(const c of [ans+d1,ans-d2,ans+d3,ans+1,ans+2,ans-1,ans+4,ans+7]){
+    if(s.size>=4)break; if(c>=0&&!s.has(c))s.add(c);
+  }
+  const a=Array.from(s);
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return {opts:a.map(String),idx:a.indexOf(ans)};
+}
+
+function makeLevel(n){
+  if(n===1) return {type:'river',q:'सबको उस पार पहुँचाएँ! (जासूस के बिना: भेड़िया→बकरी, बकरी→घास खा जाएगी)',h:'पहले बकरी ले जाएँ, खाली लौटें, फिर भेड़िया ले जाकर बकरी वापस लाएँ!',scene:makeSceneHtml('🛶','#0c4a6e','#15803d','लेवल 1 • नदी पार मिशन')};
+  if(n%3===0){
+    const a=n+2,d=Math.floor(n/4)+2,ans=a+d*3,u=makeUniqueOptions(ans,d,d,2);
+    return {type:'mcq',tag:'🔢 तिजोरी कोड क्रैक',q:`कोड पूरा करें: ${a}, ${a+d}, ${a+d*2}, ?`,o:u.opts,a:u.idx,h:`हर संख्या में +${d} जुड़ रहा है।`,scene:makeSceneHtml('🔐','#4c1d95','#1d4ed8','तिजोरी लॉक #'+n)};
+  }
+  if(n%5===0){
+    const x=Math.floor(n/2)+3,y=(n%4)+2,ans=x*y+n,u=makeUniqueOptions(ans,x,y,5);
+    return {type:'mcq',tag:'⚡ तेज़ दिमाग पज़ल',q:`अगर (${x} × ${y}) + ${n} = ?`,o:u.opts,a:u.idx,h:`पहले ${x}×${y}=${x*y} करें, फिर ${n} जोड़ें।`,scene:makeSceneHtml('⚡','#7c2d12','#dc2626','स्पीड टेस्ट #'+n)};
+  }
+  const p=classicPuzzles[(n-1)%classicPuzzles.length];
+  return {type:'mcq',tag:'🕵️ जासूसी पहेली',q:p.q,o:p.o,a:p.a,h:p.h,scene:makeSceneHtml(p.ico,p.c1,p.c2,p.bd+' #'+n)};
+}
+
+function playLvl(n){
+  n=Math.max(1,Math.min(100,n)); curL=n;
+  const L=makeLevel(n); curHint=L.h;
+  document.getElementById('g-lbl').textContent='लेवल '+n;
+  document.getElementById('g-hint-box').style.display='none';
+  document.getElementById('g-scene').innerHTML=L.scene;
+  document.getElementById('g-q').textContent=L.q;
+  const body=document.getElementById('g-body'); body.innerHTML=''; go('game');
+  if(L.type==='river'){
+    document.getElementById('g-type').textContent='🛶 नदी पार मिशन';
+    rvState={d:'s',w:'s',g:'s',c:'s',boat:'s',in:[]}; drawRiver(body);
+  }else{
+    document.getElementById('g-type').textContent=L.tag;
+    L.o.forEach((txt,idx)=>{
+      const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=txt;
+      b.onclick=()=>checkMcq(b,idx,L.a); body.appendChild(b);
+    });
+  }
+}
+
+function drawRiver(body){
+  const names={d:data.av,w:'🐺',g:'🐐',c:'🌿'}, lbls={d:'जासूस',w:'भेड़िया',g:'बकरी',c:'घास'};
+  const mk=(k,ib)=>`<button type="button" onclick="rvTap('${k}')" style="display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px;border-radius:12px;cursor:pointer;background:${ib?'rgba(15,23,42,.9)':'rgba(255,255,255,.16)'};border:2px solid ${ib?'#fde047':'rgba(255,255,255,.55)'};color:#fff"><span style="font-size:24px">${names[k]}</span><span style="font-size:10px;font-weight:800">${lbls[k]}${ib?' ✖':''}</span></button>`;
+  const sh=s=>Object.keys(names).filter(k=>rvState[k]===s&&!rvState.in.includes(k)).map(k=>mk(k,false)).join('');
+  const bh=rvState.in.map(k=>mk(k,true)).join('');
+  const isS=rvState.boat==='s';
+  body.innerHTML=`<div style="border-radius:16px;overflow:hidden;border:3px solid rgba(255,255,255,.22)">
+    <div style="background:#166534;padding:8px;min-height:74px"><div style="font-size:10px;font-weight:800;color:#bbf7d0;margin-bottom:4px">🏁 मंज़िल (उस पार)</div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${sh('d')||'<span style="font-size:11px;opacity:.6">अभी कोई नहीं</span>'}</div></div>
+    <div style="background:linear-gradient(180deg,#0284c7,#075985);height:122px;position:relative;border-top:3px solid #7dd3fc;border-bottom:3px solid #7dd3fc">
+      <div style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.7">🐊</div>
+      <div style="position:absolute;${isS?'bottom:6px;':'top:6px;'}left:50%;transform:translateX(-50%);width:180px;min-height:60px;padding:4px 8px;background:linear-gradient(180deg,#d97706,#92400e);border:2px solid #fde047;border-radius:10px 10px 28px 28px;display:flex;align-items:center;justify-content:center;gap:6px">${bh||`<span style="font-size:10px;font-weight:700;color:#fef3c7;text-align:center">🛶 नाव खाली (${rvState.in.length}/2)<br>${isS?'नीचे':'ऊपर'} से टैप करें</span>`}</div>
+    </div>
+    <div style="background:#14532d;padding:8px;min-height:74px"><div style="font-size:10px;font-weight:800;color:#fde047;margin-bottom:4px">📍 शुरुआती किनारा</div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${sh('s')||'<span style="font-size:11px;opacity:.6">खाली</span>'}</div></div>
+  </div>
+  <button type="button" class="btn btn-y" style="margin-top:8px" onclick="rvSail()">${isS?'⬆️ नाव को ऊपर (मंज़िल) ले जाएँ':'⬇️ नाव को नीचे (वापस) लाएँ'}</button>`;
+}
+function rvTap(k){
+  if(rvState.in.includes(k)){ rvState.in=rvState.in.filter(x=>x!==k); beep(480); }
+  else if(rvState[k]!==rvState.boat){ beep(220,.08); showToast('नाव अभी दूसरे किनारे पर है!','#f59e0b'); return; }
+  else if(rvState.in.length>=2){ beep(220,.08); showToast('नाव में सिर्फ़ 2 बैठ सकते हैं।','#e11d48'); return; }
+  else{ rvState.in.push(k); beep(620); }
+  drawRiver(document.getElementById('g-body'));
+}
+function rvSail(){
+  if(!rvState.in.includes('d')){ showToast('नाव सिर्फ़ '+data.av+' जासूस चला सकता है!','#e11d48'); return; }
+  const nb=rvState.boat==='s'?'d':'s';
+  rvState.in.forEach(k=>rvState[k]=nb); rvState.boat=nb; rvState.in=[];
+  const o=nb==='s'?'d':'s';
+  if(rvState.d==='d'&&rvState.w==='d'&&rvState.g==='d'&&rvState.c==='d') return winLvl();
+  if(rvState.w===o&&rvState.g===o&&rvState.d!==o){ data.no++; safeSave(); return showRes(false,'भेड़िए ने बकरी को खा लिया!'); }
+  if(rvState.g===o&&rvState.c===o&&rvState.d!==o){ data.no++; safeSave(); return showRes(false,'बकरी ने घास खा ली!'); }
+  beep(420); drawRiver(document.getElementById('g-body'));
+}
+function checkMcq(btn,idx,ans){
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(idx===ans){ btn.classList.add('ok'); setTimeout(winLvl,350); }
+  else{ btn.classList.add('no'); const a=document.querySelectorAll('.opt'); if(a[ans])a[ans].classList.add('ok'); data.no++; data.str=0; safeSave(); setTimeout(()=>showRes(false,'गलत जवाब!'),550); }
+}
+function winLvl(){
+  data.ok++; data.str++;
+  if(!data.done[curL]){ data.done[curL]=true; data.coins+=25; }
+  if(curL===data.max&&data.max<100) data.max++;
+  safeSave(); beep(820,.15); showRes(true,'मिशन पूरा! +25 🪙');
+}
+function showRes(win,msg){
+  document.getElementById('mod-c').innerHTML=`<div style="font-size:44px">${win?'🏆':'💥'}</div><h2>${win?'शानदार जासूस!':'मिशन फेल'}</h2><p style="font-size:13px;color:#cbd5e1;margin:8px 0 14px">${msg}</p>
+  <button type="button" class="btn" onclick="closeM();playLvl(${win&&curL<100?curL+1:curL})">${win&&curL<100?'अगला लेवल ▶':'फिर कोशिश करें'}</button>
+  <button type="button" class="btn btn-s" style="margin-top:8px" onclick="closeM();go('home')">होम</button>`;
+  document.getElementById('ov').classList.add('on'); ui();
+}
+function useHint(){
+  if(data.hints<=0){ showToast('हिंट खत्म! शॉप से खरीदें।','#f59e0b'); return; }
+  data.hints--; safeSave(); ui();
+  const hb=document.getElementById('g-hint-box'); hb.textContent='💡 हिंट: '+curHint; hb.style.display='block';
+}
+ui();
+</script>
+</body>
+</html>
