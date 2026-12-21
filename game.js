@@ -148,24 +148,53 @@ window.playSoundByRow = function(rowIndex) {
     else if (rowIndex === 2) playHiHat(now);
     else playSynth(now);
 };
+// --- Background Music Fix (Auto-unlock on first touch) ---
 let isBgmOn = false;
 
-function toggleMusic() {
-    const audio = document.getElementById('bgMusic');
-    const btn = document.getElementById('musicBtn');
-    if (!audio) return;
+function getBgAudio() {
+    return document.getElementById('bgMusic');
+}
 
-    if (isBgmOn) {
-        audio.pause();
-        isBgmOn = false;
-        if (btn) btn.innerText = '🔇 म्यूजिक: बंद';
-    } else {
-        audio.volume = 0.15; // आवाज़ कम-ज़्यादा करने के लिए इसे बदलें (0.1 सबसे धीमा, 1.0 सबसे तेज़)
+window.toggleMusic = function() {
+    const audio = getBgAudio();
+    const btn = document.getElementById('musicBtn');
+    if (!audio) {
+        alert("index.html में bgMusic वाला audio टैग नहीं मिला!");
+        return;
+    }
+
+    if (!isBgmOn) {
+        audio.volume = 0.4;
         audio.play().then(() => {
             isBgmOn = true;
-            if (btn) btn.innerText = '🔊 म्यूजिक: चालू';
+            if (btn) btn.innerText = "🔊 म्यूज़िक: चालू";
         }).catch(err => {
-            console.log('Audio play error:', err);
+            alert("म्यूज़िक नहीं बज पाया! कारण: " + err.message);
         });
+    } else {
+        audio.pause();
+        isBgmOn = false;
+        if (btn) btn.innerText = "🔇 म्यूज़िक: बंद";
+    }
+};
+
+// पहली बार स्क्रीन पर कहीं भी टच करते ही म्यूज़िक चालू करने का लिसनर
+function unlockAudioOnFirstTouch() {
+    const audio = getBgAudio();
+    if (audio && !isBgmOn) {
+        audio.volume = 0.4;
+        audio.play().then(() => {
+            isBgmOn = true;
+            const btn = document.getElementById('musicBtn');
+            if (btn) btn.innerText = "🔊 म्यूज़िक: चालू";
+            // एक बार चलने के बाद लिसनर हटा दें
+            document.removeEventListener('touchstart', unlockAudioOnFirstTouch);
+            document.removeEventListener('click', unlockAudioOnFirstTouch);
+        }).catch(e => console.log("Waiting for user gesture:", e));
     }
 }
+
+document.addEventListener('touchstart', unlockAudioOnFirstTouch, { passive: true });
+document.addEventListener('click', unlockAudioOnFirstTouch);
+
+        
