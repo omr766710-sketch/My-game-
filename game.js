@@ -148,102 +148,24 @@ window.playSoundByRow = function(rowIndex) {
     else if (rowIndex === 2) playHiHat(now);
     else playSynth(now);
 };
-// --- Detective / Spy Theme Background Music (Web Audio API) ---
-let bgmCtx = null;
-let bgmGain = null;
-let bgmTimer = null;
 let isBgmOn = false;
-let step = 0;
-
-// क्लासिक जासूसी बेसलाइन (Walking Bass) - फ्रीक्वेंसी (Hz)
-const bassLine = [
-    110.00, 0,      116.54, 0,      // A2, (रुकावट), Bb2, (रुकावट)
-    123.47, 0,      130.81, 0,      // B2, (रुकावट), C3, (रुकावट)
-    110.00, 0,      146.83, 0,      // A2, (रुकावट), D3, (रुकावट)
-    138.59, 0,      130.81, 123.47  // C#3, (रुकावट), C3, B2
-];
-
-// रहस्यमयी जासूसी मेलोडी (Sneaky Melody)
-const melodyLine = [
-    0,      0,      329.63, 0,      // (रुकावट), E4
-    349.23, 0,      329.63, 0,      // F4, E4
-    0,      392.00, 0,      311.13, // G4, Eb4
-    329.63, 0,      0,      0       // E4
-];
-
-function setupBGM() {
-    if (!bgmCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        bgmCtx = new AudioContext();
-        bgmGain = bgmCtx.createGain();
-        bgmGain.gain.value = 0.30; // शुरुआती वॉल्यूम
-        bgmGain.connect(bgmCtx.destination);
-    }
-    if (bgmCtx.state === 'suspended') {
-        bgmCtx.resume();
-    }
-}
-
-function playTone(freq, type, duration, vol) {
-    if (!freq || freq === 0) return;
-    const now = bgmCtx.currentTime;
-    const osc = bgmCtx.createOscillator();
-    const noteGain = bgmCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-
-    // आवाज़ को शार्प और मिस्टीरियस बनाने के लिए
-    noteGain.gain.setValueAtTime(0.001, now);
-    noteGain.gain.linearRampToValueAtTime(vol, now + 0.03);
-    noteGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    osc.connect(noteGain);
-    noteGain.connect(bgmGain);
-    osc.start(now);
-    osc.stop(now + duration + 0.05);
-}
-
-function playDetectiveStep() {
-    if (!isBgmOn) return;
-    const idx = step % bassLine.length;
-
-    // 1. भारी जासूसी बेस (Double Bass जैसा फील)
-    playTone(bassLine[idx], 'sawtooth', 0.35, 0.25);
-
-    // 2. रहस्यमयी मेलोडी (ऊपर की ट्यून)
-    playTone(melodyLine[idx], 'triangle', 0.4, 0.35);
-
-    step++;
-}
 
 function toggleMusic() {
-    setupBGM();
+    const audio = document.getElementById('bgMusic');
     const btn = document.getElementById('musicBtn');
+    if (!audio) return;
+
     if (isBgmOn) {
+        audio.pause();
         isBgmOn = false;
-        clearInterval(bgmTimer);
         if (btn) btn.innerText = '🔇 म्यूजिक: बंद';
     } else {
-        isBgmOn = true;
-        playDetectiveStep();
-        bgmTimer = setInterval(playDetectiveStep, 280); // जासूसी रिदम की स्पीड
-        if (btn) btn.innerText = '🔊 म्यूजिक: चालू';
+        audio.volume = 0.15; // आवाज़ कम-ज़्यादा करने के लिए इसे बदलें (0.1 सबसे धीमा, 1.0 सबसे तेज़)
+        audio.play().then(() => {
+            isBgmOn = true;
+            if (btn) btn.innerText = '🔊 म्यूजिक: चालू';
+        }).catch(err => {
+            console.log('Audio play error:', err);
+        });
     }
 }
-
-function changeVolume(val) {
-    setupBGM();
-    if (bgmGain) {
-        bgmGain.gain.setTargetAtTime(Number(val), bgmCtx.currentTime, 0.05);
-    }
-}
-
-// स्क्रीन पर पहली बार टच करते ही जासूसी म्यूजिक शुरू हो जाएगा
-document.addEventListener('click', function autoStart() {
-    if (!isBgmOn) {
-        toggleMusic();
-    }
-    document.removeEventListener('click', autoStart);
-}, { once: true });
-
