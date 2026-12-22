@@ -535,12 +535,12 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!audio) return;
 
     // 1. बैकग्राउंड म्यूज़िक की आवाज़ शुरू में धीमी (15%) सेट करें
-    audio.volume = 0.15;
+    audio.volume = 0.10;
 
     // 2. ऊपर वाले वॉल्यूम स्लाइडर को म्यूज़िक से जोड़ें
     const volumeSlider = document.querySelector('input[type="range"]');
     if (volumeSlider) {
-        volumeSlider.value = 15; // स्लाइडर को भी 15% पर रखें
+        volumeSlider.value = 10; // स्लाइडर को भी 15% पर रखें
         volumeSlider.addEventListener('input', (e) => {
             // स्लाइडर की वैल्यू (0 से 100) को 0 से 1 के बीच बदलें
             let val = parseFloat(e.target.value);
