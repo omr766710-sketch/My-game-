@@ -526,7 +526,7 @@ ui();
     <button id="musicBtn" onclick="toggleMusic()" style="background: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;">
         🔇 म्यूजिक: बंद
     </button>
-    <input type="range" min="0" max="1" step="0.05" value="0.25" oninput="changeVolume(this.value)" style="width: 80px;">
+    <input type="range" min="0" max="1" step="0.05" value="0.05" oninput="changeVolume(this.value)" style="width: 80px;">
 </div>
   <audio id="bgMusic" src="bgm.mp3" loop preload="auto"></audio>
 <script>
@@ -534,18 +534,15 @@ window.addEventListener('DOMContentLoaded', () => {
     const audio = document.getElementById('bgMusic');
     if (!audio) return;
 
-    // 1. बैकग्राउंड म्यूज़िक की आवाज़ शुरू में धीमी (15%) सेट करें
-    audio.volume = 0.10;
+    // 1. शुरू में बैकग्राउंड म्यूज़िक को एकदम धीमा (5%) सेट करें ताकि टैब की आवाज़ साफ आए
+    audio.volume = 0.05;
 
-    // 2. ऊपर वाले वॉल्यूम स्लाइडर को म्यूज़िक से जोड़ें
+    // 2. वॉल्यूम स्लाइडर (min="0" max="1") को सही से जोड़ें
     const volumeSlider = document.querySelector('input[type="range"]');
     if (volumeSlider) {
-        volumeSlider.value = 10; // स्लाइडर को भी 15% पर रखें
+        volumeSlider.value = 0.05;
         volumeSlider.addEventListener('input', (e) => {
-            // स्लाइडर की वैल्यू (0 से 100) को 0 से 1 के बीच बदलें
-            let val = parseFloat(e.target.value);
-            if (val > 1) val = val / 100;
-            audio.volume = val;
+            audio.volume = parseFloat(e.target.value);
         });
     }
 
