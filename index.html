@@ -529,6 +529,17 @@ ui();
     <input type="range" min="0" max="1" step="0.05" value="0.25" oninput="changeVolume(this.value)" style="width: 80px;">
 </div>
   <audio id="bgMusic" src="bgm.mp3" loop preload="auto"></audio>
+ <script>
+window.addEventListener('DOMContentLoaded', () => {
+    const audio = document.getElementById('bgMusic');
+    if (audio) {
+        document.body.addEventListener('touchstart', () => {
+            audio.volume = 0.5;
+            audio.play().catch(e => alert("म्यूज़िक एरर: " + e.message));
+        }, { once: true });
+    }
+});
+ </script>
   
 </body>
 </html>
